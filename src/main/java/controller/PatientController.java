@@ -34,6 +34,9 @@ public class PatientController {
     @PutMapping("/{id}")
     public Patient updatePatient(@PathVariable Long id, @RequestBody Patient patient) {
         return patientService.updatePatient(id, patient);
+
+        System.out.println("test");
+
     }
 
     @DeleteMapping("/{id}")
