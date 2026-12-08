@@ -1,4 +1,5 @@
-package service;
+package repository.service;
+import exception.PatientNotException;
 
 import entity.Patient;
 import org.springframework.stereotype.Service;
@@ -25,7 +26,7 @@ public class PatientService {
 
     public Patient getPatientById(Long id) {
         return patientRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Patient not found"));
+                .orElseThrow(() -> new PatientNotException("Patient not found with ID:" +id));
     }
 
     public Patient updatePatient(Long id, Patient updated) {
