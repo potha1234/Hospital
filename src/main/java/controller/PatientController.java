@@ -2,9 +2,10 @@ package controller;
 
 import entity.Patient;
 import org.springframework.web.bind.annotation.*;
-import service.PatientService;
+import repository.service.PatientService;
 
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/patients")
@@ -27,12 +28,12 @@ public class PatientController {
     }
 
     @PostMapping
-    public Patient createPatient(@RequestBody Patient patient) {
+    public Patient createPatient(@Valid  @RequestBody Patient patient) {
         return patientService.createPatient(patient);
     }
 
     @PutMapping("/{id}")
-    public Patient updatePatient(@PathVariable Long id, @RequestBody Patient patient) {
+    public Patient updatePatient(@PathVariable Long id, @Valid @RequestBody Patient patient) {
         return patientService.updatePatient(id, patient);
 
         System.out.println("test");
